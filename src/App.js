@@ -1,23 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
-
+import { useState } from "react";
+import "./App.css";
+import ScoreCard from "./components/scoreCard/ScoreCard";
+import ScoreCardOperations from "./components/scoreCardOperations/ScoreCardOperations";
 function App() {
+  let [score, scoreFun] = useState(10);
+  console.log("app component rendering", score);
+  //let counter = 0;
+
+  function incrementCounter(value) {
+    console.log("Iam incrementing");
+    score = score + value;
+    scoreFun(score);
+    console.log("updated counter", score);
+  }
+
+  //function normalTestFun() {
+  //  console.log("Hi Hi Hi");
+  //}
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <ScoreCard score={score} />
+      <ScoreCardOperations incrementScore={incrementCounter} />
     </div>
   );
 }
